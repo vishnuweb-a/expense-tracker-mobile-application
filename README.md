@@ -1,50 +1,161 @@
-# Welcome to your Expo app 👋
+from pathlib import Path
 
-This is an [Expo](https://expo.dev) project created with [`create-expo-app`](https://www.npmjs.com/package/create-expo-app).
+readme = r'''# 💰 Expense Tracker — React Native
 
-## Get started
+A modern, polished **Expense Tracker mobile application** built with **React Native, Expo, TypeScript, and Expo Router**.
 
-1. Install dependencies
+This project was created as a hands-on React Native learning project, with a focus on understanding real-world mobile UI development, component architecture, state management, navigation, forms, local persistence, and responsive design.
 
-   ```bash
-   npm install
-   ```
+> **Note:** The project is intentionally focused on local/offline expense tracking and does not require a backend.
 
-2. Start the app
+---
 
-   ```bash
-   npx expo start
-   ```
+## 📱 Preview
 
-In the output, you'll find options to open the app in a
+The main dashboard of the application is shown below.
 
-- [development build](https://docs.expo.dev/develop/development-builds/introduction/)
-- [Android emulator](https://docs.expo.dev/workflow/android-studio-emulator/)
-- [iOS simulator](https://docs.expo.dev/workflow/ios-simulator/)
-- [Expo Go](https://expo.dev/go), a limited sandbox for trying out app development with Expo
+> Place your homepage screenshot at `assets/homepage.png`.
 
-You can start developing by editing the files inside the **app** directory. This project uses [file-based routing](https://docs.expo.dev/router/introduction).
+![Expense Tracker Homepage](assets/homepage.png)
 
-## Get a fresh project
+---
 
-When you're ready, run:
+## ✨ Features
 
-```bash
-npm run reset-project
-```
+### Dashboard
 
-This command will move the starter code to the **app-example** directory and create a blank **app** directory where you can start developing.
+- 💰 Dynamic balance calculation
+- 📈 Total income
+- 📉 Total expenses
+- 🧾 Recent transactions
+- ➕ Quick access to add transactions
+- 📱 Responsive mobile-first interface
 
-## Learn more
+### Transaction Management
 
-To learn more about developing your project with Expo, look at the following resources:
+- Add new transactions
+- Delete transactions
+- Income and expense transaction types
+- Transaction categories
+- Dynamic transaction list
+- Automatic balance recalculation
 
-- [Expo documentation](https://docs.expo.dev/): Learn fundamentals, or go into advanced topics with our [guides](https://docs.expo.dev/guides).
-- [Learn Expo tutorial](https://docs.expo.dev/tutorial/introduction/): Follow a step-by-step tutorial where you'll create a project that runs on Android, iOS, and the web.
+### Transaction Form
 
-## Join the community
+- Transaction title
+- Amount input
+- Income / Expense selector
+- Category selector
+- Form validation
+- Numeric keyboard for amount input
+- Keyboard-aware form layout
 
-Join our community of developers creating universal apps.
+### Local Persistence
 
-- [Expo on GitHub](https://github.com/expo/expo): View our open source platform and contribute.
-- [Discord community](https://chat.expo.dev): Chat with Expo users and ask questions.
+- Transactions are stored locally using AsyncStorage
+- Data remains available after closing and reopening the application
+- Automatic synchronization between application state and local storage
+
+### UI / UX
+
+- Modern reference-inspired interface
+- Consistent spacing and typography
+- Reusable UI components
+- Interactive Pressable elements
+- Responsive category chips
+- Clean transaction cards
+- Visual distinction between income and expenses
+- Mobile-friendly form experience
+
+---
+
+# 🛠️ Tech Stack
+
+## Core
+
+| Technology | Purpose |
+|---|---|
+| **React Native** | Cross-platform mobile application development |
+| **Expo** | React Native development platform and tooling |
+| **TypeScript** | Static typing and safer application development |
+| **Expo Router** | File-based navigation |
+| **React** | Component-based UI and state-driven rendering |
+
+## State & Data
+
+| Technology | Purpose |
+|---|---|
+| **React `useState`** | Local component state |
+| **React `useEffect`** | Side effects and storage synchronization |
+| **React Context API** | Shared transaction state |
+| **AsyncStorage** | Local persistent storage |
+| **JSON** | Serialization/deserialization of stored transactions |
+
+## React Native APIs / Components
+
+The project also provides hands-on experience with:
+
+- `View`
+- `Text`
+- `TextInput`
+- `Pressable`
+- `FlatList`
+- `StyleSheet`
+- `KeyboardAvoidingView`
+- `Platform`
+- Flexbox
+- Conditional styling
+- Controlled inputs
+- List rendering
+- Component props
+
+---
+
+# 🧰 Development Tools
+
+- **Node.js**
+- **npm**
+- **Expo CLI**
+- **VS Code**
+- **Android Emulator / Physical Android Device**
+- **Git**
+- **GitHub**
+
+---
+
+# 🏗️ Architecture
+
+The application follows a simple component-based architecture with shared transaction state.
+
+```text
+                    ┌──────────────────────┐
+                    │      Root Layout     │
+                    │     Expo Router      │
+                    └──────────┬───────────┘
+                               │
+                               ▼
+                    ┌──────────────────────┐
+                    │ TransactionProvider  │
+                    │   React Context API  │
+                    └──────────┬───────────┘
+                               │
+                  ┌────────────┴────────────┐
+                  │                         │
+                  ▼                         ▼
+          ┌───────────────┐        ┌──────────────────┐
+          │ Home Screen   │        │ Add Transaction  │
+          │               │        │     Screen       │
+          └───────┬───────┘        └────────┬─────────┘
+                  │                         │
+                  │                         │
+                  └──────────┬──────────────┘
+                             ▼
+                  ┌──────────────────────┐
+                  │   Transaction State  │
+                  └──────────┬───────────┘
+                             │
+                             ▼
+                  ┌──────────────────────┐
+                  │     AsyncStorage     │
+                  │   Local Persistence  │
+                  └──────────────────────┘

@@ -1,24 +1,41 @@
-import { DarkTheme, DefaultTheme, ThemeProvider } from '@react-navigation/native';
-import { Stack } from 'expo-router';
-import { StatusBar } from 'expo-status-bar';
-import 'react-native-reanimated';
+import { Stack } from "expo-router";
+import { StatusBar } from "expo-status-bar";
+import { SafeAreaProvider } from "react-native-safe-area-context";
+import Loader from "../components/loader";
+import { colors } from "../theme";
+import {
+  TransactionProvider,
+  useTransactions,
+} from "../context/transactionContext";
 
-import { useColorScheme } from '@/hooks/use-color-scheme';
+// Keeps every screen behind the loader until the stored
+// transactions have finished loading after a reload.
+function RootNavigator() {
+  const { isLoading } = useTransactions();
 
-export const unstable_settings = {
-  anchor: '(tabs)',
-};
-
-export default function RootLayout() {
-  const colorScheme = useColorScheme();
+  if (isLoading) {
+    return <Loader />;
+  }
 
   return (
-    <ThemeProvider value={colorScheme === 'dark' ? DarkTheme : DefaultTheme}>
-      <Stack>
-        <Stack.Screen name="(tabs)" options={{ headerShown: false }} />
-        <Stack.Screen name="modal" options={{ presentation: 'modal', title: 'Modal' }} />
-      </Stack>
-      <StatusBar style="auto" />
-    </ThemeProvider>
+    <Stack
+      screenOptions={{
+        // Each screen draws its own header so the layout can match the design.
+        headerShown: false,
+        contentStyle: { backgroundColor: colors.background },
+        animation: "slide_from_right",
+      }}
+    />
+  );
+}
+
+export default function RootLayout() {
+  return (
+    <SafeAreaProvider>
+      <TransactionProvider>
+        <StatusBar style="dark" />
+        <RootNavigator />
+      </TransactionProvider>
+    </SafeAreaProvider>
   );
 }
