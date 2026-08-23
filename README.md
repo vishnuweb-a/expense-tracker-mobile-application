@@ -1,6 +1,4 @@
-from pathlib import Path
-
-readme = r'''# 💰 Expense Tracker — React Native
+# 💰 Expense Tracker — React Native
 
 A modern, polished **Expense Tracker mobile application** built with **React Native, Expo, TypeScript, and Expo Router**.
 
@@ -14,9 +12,7 @@ This project was created as a hands-on React Native learning project, with a foc
 
 The main dashboard of the application is shown below.
 
-> Place your homepage screenshot at `assets/homepage.png`.
-
-![Expense Tracker Homepage](assets/homepage.png)
+![Expense Tracker Homepage](assets/images/homepage.png)
 
 ---
 
